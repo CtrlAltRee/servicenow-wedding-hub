@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_embedded_help_role">
+    <sys_embedded_help_role action="INSERT_OR_UPDATE">
+        <order>10</order>
+        <role display_value="x_1560132_weddin_0.admin" name="x_1560132_weddin_0.admin">9f99e0e6c37832104d0dd5fc05013126</role>
+        <sys_class_name>sys_embedded_help_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-27 21:14:52</sys_created_on>
+        <sys_id>6b99e0e6c37832104d0dd5fc0501312c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>9f99e0e6c37832104d0dd5fc05013126</sys_name>
+        <sys_package display_value="Wedding Hub" source="x_1560132_weddin_0">5b99a0e6c37832104d0dd5fc050131fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_update_name>sys_embedded_help_role_6b99e0e6c37832104d0dd5fc0501312c</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-27 21:14:52</sys_updated_on>
+    </sys_embedded_help_role>
+</record_update>
