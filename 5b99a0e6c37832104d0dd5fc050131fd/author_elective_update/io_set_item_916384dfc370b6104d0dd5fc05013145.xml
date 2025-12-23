@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="io_set_item">
+    <io_set_item action="DELETE">
+        <order>65</order>
+        <sc_cat_item display_value="Guest RSVP Form">325dd87ec3b4b2104d0dd5fc0501310f</sc_cat_item>
+        <sys_class_name>io_set_item</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-30 02:23:19</sys_created_on>
+        <sys_id>916384dfc370b6104d0dd5fc05013145</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>Event.Guest RSVP Form</sys_name>
+        <sys_package display_value="Wedding Hub" source="x_1560132_weddin_0">5b99a0e6c37832104d0dd5fc050131fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_update_name>io_set_item_916384dfc370b6104d0dd5fc05013145</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-30 02:24:06</sys_updated_on>
+        <variable_set display_value="Event">c621489bc370b6104d0dd5fc0501319a</variable_set>
+    </io_set_item>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</application>
+        <file_path/>
+        <instance_id>14cdd5dc1b3e751052a243f4bd4bcbf8</instance_id>
+        <instance_name>dev224039</instance_name>
+        <name>io_set_item_916384dfc370b6104d0dd5fc05013145</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="io_set_item"><io_set_item action="INSERT_OR_UPDATE"><order>65</order><sc_cat_item display_value="Guest RSVP Form">325dd87ec3b4b2104d0dd5fc0501310f</sc_cat_item><sys_class_name>io_set_item</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2025-10-30 02:23:19</sys_created_on><sys_id>916384dfc370b6104d0dd5fc05013145</sys_id><sys_mod_count>3</sys_mod_count><sys_name>Event.Guest RSVP Form</sys_name><sys_package display_value="Wedding Hub" source="x_1560132_weddin_0">5b99a0e6c37832104d0dd5fc050131fd</sys_package><sys_policy/><sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope><sys_update_name>io_set_item_916384dfc370b6104d0dd5fc05013145</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2025-10-30 02:24:06</sys_updated_on><variable_set display_value="Event">c621489bc370b6104d0dd5fc0501319a</variable_set></io_set_item></record_update>]]></payload>
+        <payload_hash>1461060744</payload_hash>
+        <record_name>Event.Guest RSVP Form</record_name>
+        <reverted_from/>
+        <source>3113746ac3b832104d0dd5fc050131f6</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-30 02:24:06</sys_created_on>
+        <sys_id>70938cdfc370b6104d0dd5fc05013167</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19a32edf30a0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-30 02:24:06</sys_updated_on>
+        <type>Catalog Variable Set</type>
+        <update_guid>bc938cdf8470b6107566fbce0f3b4b65</update_guid>
+        <update_guid_history>bc938cdf8470b6107566fbce0f3b4b65:1461060744,736308df8f70b610439ee7f87f230e96:-974151324,5d63c4df9e70b610e7ecbf248ce2980f:-1789206476</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="Event.Guest RSVP Form">6f192131c34932104d0dd5fc050131bf</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-07 04:12:33</sys_created_on>
+        <sys_db_object display_value="" name="io_set_item">io_set_item</sys_db_object>
+        <sys_id>1b1314ac6f9541a38921f40458d1ace1</sys_id>
+        <sys_metadata>916384dfc370b6104d0dd5fc05013145</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Event.Guest RSVP Form</sys_name>
+        <sys_package display_value="Wedding Hub" source="x_1560132_weddin_0">5b99a0e6c37832104d0dd5fc050131fd</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_scope_delete display_value="">e5195caf859949ca812e66bf1bb3afa1</sys_scope_delete>
+        <sys_update_name>io_set_item_916384dfc370b6104d0dd5fc05013145</sys_update_name>
+        <sys_update_version display_value="io_set_item_916384dfc370b6104d0dd5fc05013145">70938cdfc370b6104d0dd5fc05013167</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-07 04:12:33</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

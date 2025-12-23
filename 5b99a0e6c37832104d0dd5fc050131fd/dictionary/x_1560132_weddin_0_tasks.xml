@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="ee1ff422c33c32104d0dd5fc05013165" label="Task" max_length="40" name="x_1560132_weddin_0_tasks" type="collection">
+        <element choice="1" label="Priority" max_length="40" name="priority" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="High" sequence="300" value="high"/>
+                <element inactive_on_update="false" label="Medium" sequence="200" value="medium"/>
+                <element inactive_on_update="false" label="Low" sequence="100" value="low"/>
+            </choice>
+        </element>
+        <element attributes="ignore_filter_on_new=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
+        <element label="Event" mandatory="true" max_length="32" name="event" reference="x_1560132_weddin_0_event" type="reference"/>
+        <element display="true" label="Vendor " mandatory="true" max_length="32" name="vendor" reference="x_1560132_weddin_0_vendors" type="reference"/>
+        <element choice="1" label="Status" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="In Progress" sequence="200" value="in progress"/>
+                <element inactive_on_update="false" label="Pending" sequence="100" value="pending"/>
+                <element inactive_on_update="false" label="Completed" sequence="300" value="completed"/>
+            </choice>
+        </element>
+        <element label="Task Name" mandatory="true" max_length="50" name="task_name" type="string"/>
+        <element label="Due Date" max_length="40" name="due_date" type="glide_date"/>
+        <index name="index">
+            <element name="event"/>
+        </index>
+        <index name="index2">
+            <element name="vendor"/>
+        </index>
+    </element>
+</database>

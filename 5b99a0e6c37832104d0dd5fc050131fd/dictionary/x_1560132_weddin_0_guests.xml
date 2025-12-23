@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="d0de7caec3f832104d0dd5fc0501312c" label="Guests" max_length="40" name="x_1560132_weddin_0_guests" type="collection">
+        <element label="Last Name" mandatory="true" max_length="20" name="last_name" type="string"/>
+        <element display="true" label="Event" max_length="32" name="event" reference="x_1560132_weddin_0_event" type="reference"/>
+        <element label="First Name" mandatory="true" max_length="50" name="first_name" type="string"/>
+        <element label="Phone Number" max_length="40" name="phone_number" type="integer"/>
+        <element label="Full Name" max_length="50" name="full_name" type="string"/>
+        <element label="Notes" max_length="255" name="notes" type="string"/>
+        <element label="Email" mandatory="true" max_length="50" name="email" type="string"/>
+        <element choice="1" label="RSVP" max_length="32" name="rsvp" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Declined" sequence="300" value="declined"/>
+                <element inactive_on_update="false" label="Undecided" sequence="100" value="undecided"/>
+                <element inactive_on_update="false" label="Accepted" sequence="200" value="accepted"/>
+            </choice>
+        </element>
+        <index name="index">
+            <element name="event"/>
+        </index>
+        <index name="index2">
+            <element name="rsvp"/>
+        </index>
+    </element>
+</database>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="item_option_new_set">
+    <item_option_new_set action="INSERT_OR_UPDATE">
+        <create_roles/>
+        <description>Reusable Event selection field for Guest, RSVP, and Vendor forms. Allows users to select an Event from the Event table so forms and flows can reference the correct event.</description>
+        <display_title>false</display_title>
+        <internal_name>event</internal_name>
+        <layout>normal</layout>
+        <name/>
+        <order>100</order>
+        <read_roles/>
+        <set_attributes/>
+        <sys_class_name>item_option_new_set</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-30 02:17:45</sys_created_on>
+        <sys_id>c621489bc370b6104d0dd5fc0501319a</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>Event</sys_name>
+        <sys_package display_value="Wedding Hub" source="x_1560132_weddin_0">5b99a0e6c37832104d0dd5fc050131fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_update_name>item_option_new_set_c621489bc370b6104d0dd5fc0501319a</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-11-07 01:29:24</sys_updated_on>
+        <title>Event</title>
+        <type>one_to_one</type>
+        <version>3</version>
+        <write_roles/>
+    </item_option_new_set>
+</record_update>

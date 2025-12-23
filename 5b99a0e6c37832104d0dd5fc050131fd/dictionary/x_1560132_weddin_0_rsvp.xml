@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="deeebceec3f832104d0dd5fc05013112" label="RSVP" max_length="40" name="x_1560132_weddin_0_rsvp" type="collection">
+        <element label="Plus One" max_length="40" name="plus_one" type="boolean"/>
+        <element label="Guest" max_length="32" name="guest" reference="x_1560132_weddin_0_guests" type="reference"/>
+        <element label="Comments" max_length="255" name="comments" type="string"/>
+        <element label="Email" mandatory="true" max_length="50" name="email" type="string"/>
+        <element label="Plus One Name" max_length="50" name="plus_one_name" type="string"/>
+        <element label="Event" mandatory="true" max_length="32" name="event" reference="x_1560132_weddin_0_event" type="reference"/>
+        <element label="Guest Name" mandatory="true" max_length="50" name="guest_name" type="string"/>
+        <element choice="1" label="Relationship Status" mandatory="true" max_length="40" name="relationship_status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Engaged" sequence="200" value="engaged"/>
+                <element inactive_on_update="false" label="Single" sequence="100" value="single"/>
+                <element inactive_on_update="false" label="Married" sequence="300" value="married"/>
+            </choice>
+        </element>
+        <element choice="1" label="RSVP Status" max_length="40" name="rsvp_status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Accepted" sequence="200" value="accepted"/>
+                <element inactive_on_update="false" label="Undecided" sequence="100" value="undecided"/>
+                <element inactive_on_update="false" label="Declined" sequence="300" value="declined"/>
+            </choice>
+        </element>
+        <index name="index">
+            <element name="event"/>
+        </index>
+        <index name="index2">
+            <element name="guest"/>
+        </index>
+    </element>
+</database>
