@@ -1,0 +1,1395 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_hub_flow">
+    <sys_hub_flow action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>true</active>
+        <annotation/>
+        <attributes>browserActivatedIn=chrome,integrationActivatedIn=standalone,labelCacheCleanUpExecuted=true,timeFromCreateToActivate=1919965000,viewActivatedIn=naturalLanguage</attributes>
+        <authored_on_release_version>28100</authored_on_release_version>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <copied_from/>
+        <copied_from_name/>
+        <description>This flow triggers when a new RSVP record is created. It notifies the wedding planner (or admin) with the guest’s RSVP response, sends a confirmation email to the guest, and updates the Guest record’s RSVP Status for tracking.</description>
+        <display_name_after_preview/>
+        <flow_priority>MEDIUM</flow_priority>
+        <generation_source/>
+        <internal_name>rsvp_submission_notifications</internal_name>
+        <label_cache>[{"name":"Created or Updated_1.current","label":"Trigger - Record Created or Updated➛RSVP Record","reference":"x_1560132_weddin_0_rsvp","reference_display":"RSVP","type":"reference","base_type":"reference","usedInstances":{"087b390e-e460-4eba-94e4-9e8a7676e1a8":["record"]},"attributes":{}},{"name":"Created_1.current.rsvp_status","label":"Trigger - Record Created➛RSVP Record➛RSVP Status","reference":"","reference_display":"RSVP Status","type":"choice","base_type":"choice","parent_table_name":"x_1560132_weddin_0_rsvp","column_name":"rsvp_status","choices":[{"label":"-- None --","used":false,"image":"","reference":false,"rawLabel":"-- None --","selected":false,"missing":false,"value":""},{"used":false,"label":"Undecided","image":"","reference":false,"rawLabel":"Undecided","selected":false,"missing":false,"value":"undecided","parameters":{"name":"x_1560132_weddin_0_rsvp","dependent_values":[""]}},{"used":false,"label":"Accepted","image":"","reference":false,"rawLabel":"Accepted","selected":false,"missing":false,"value":"accepted","parameters":{"name":"x_1560132_weddin_0_rsvp","dependent_values":[""]}},{"used":false,"label":"Declined","image":"","reference":false,"rawLabel":"Declined","selected":false,"missing":false,"value":"declined","parameters":{"name":"x_1560132_weddin_0_rsvp","dependent_values":[""]}}],"usedInstances":{"087b390e-e460-4eba-94e4-9e8a7676e1a8":[null],"b46aeb16-6cab-4659-b1c8-fb9df5517350":[null]}},{"name":"Created_1.current","label":"Trigger - Record Created➛RSVP Record","reference":"x_1560132_weddin_0_rsvp","reference_display":"RSVP","type":"reference","base_type":"reference","usedInstances":{"b46aeb16-6cab-4659-b1c8-fb9df5517350":["record"],"087b390e-e460-4eba-94e4-9e8a7676e1a8":["record"]},"attributes":{}},{"name":"Created_1.current.event","label":"Trigger - Record Created➛RSVP Record➛Event","reference":"x_1560132_weddin_0_event","reference_display":"Event","type":"reference","base_type":"reference","parent_table_name":"x_1560132_weddin_0_rsvp","column_name":"event","choices":[{"order":0.0}],"usedInstances":{}},{"name":"Created_1.current.event.event_name","label":"Trigger - Record Created➛RSVP Record➛Event➛Event Name","reference":"","reference_display":"Event Name","type":"string","base_type":"string","parent_table_name":"x_1560132_weddin_0_event","column_name":"event_name","usedInstances":{"087b390e-e460-4eba-94e4-9e8a7676e1a8":[null]}},{"name":"Created_1.table_name","label":"Trigger - Record Created➛RSVP Table","reference":"x_1560132_weddin_0_rsvp","reference_display":"RSVP","type":"table_name","base_type":"table_name","usedInstances":{"087b390e-e460-4eba-94e4-9e8a7676e1a8":[null]},"attributes":{"test_input_hidden":"true"}},{"name":"Created_1.current.guest.full_name","label":"Trigger - Record Created➛RSVP Record➛Guest➛Full Name","reference":"","reference_display":"Full Name","type":"string","base_type":"string","parent_table_name":"x_1560132_weddin_0_guests","column_name":"full_name","choices":[{"order":0.0}],"usedInstances":{}},{"name":"Created_1.current.event.planner_email","label":"Trigger - Record Created➛RSVP Record➛Event➛Planner Email","reference":"","reference_display":"Planner Email","type":"string","base_type":"string","parent_table_name":"x_1560132_weddin_0_event","column_name":"planner_email","usedInstances":{"087b390e-e460-4eba-94e4-9e8a7676e1a8":[null,"ah_to"]}},{"name":"Created_1.current.guest.email","label":"Trigger - Record Created➛RSVP Record➛Guest➛Email","reference":"","reference_display":"Email","type":"string","base_type":"string","parent_table_name":"x_1560132_weddin_0_guests","column_name":"email","choices":[{"order":0.0}],"usedInstances":{"dc33536d-e99e-4380-83ca-c8e42cab5722":["conditions"]}},{"name":"Created_1.current.guest_name","label":"Trigger - Record Created➛RSVP Record➛Guest Name","reference":"","reference_display":"Guest Name","type":"string","base_type":"string","parent_table_name":"x_1560132_weddin_0_rsvp","column_name":"guest_name","usedInstances":{"087b390e-e460-4eba-94e4-9e8a7676e1a8":[null,"ah_subject"],"b46aeb16-6cab-4659-b1c8-fb9df5517350":[null,"ah_subject"]}},{"name":"Created_1.current.email","label":"Trigger - Record Created➛RSVP Record➛Email","reference":"","reference_display":"Email","type":"string","base_type":"string","parent_table_name":"x_1560132_weddin_0_rsvp","column_name":"email","usedInstances":{"b46aeb16-6cab-4659-b1c8-fb9df5517350":["ah_to"]}}]</label_cache>
+        <master_snapshot>ae253efec378f2104d0dd5fc05013131</master_snapshot>
+        <master_snapshot_digest/>
+        <name>RSVP Submission Notifications</name>
+        <natlang/>
+        <outputs/>
+        <pre_compiled>false</pre_compiled>
+        <remote_trigger_id>a78d0457c3f0b6104d0dd5fc05013122</remote_trigger_id>
+        <run_as>system</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <show_draft_actions>false</show_draft_actions>
+        <show_triggered_flows>false</show_triggered_flows>
+        <status>published</status>
+        <substatus/>
+        <sys_class_name>sys_hub_flow</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-28 23:52:09</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>0d371ef2c3b0f2104d0dd5fc05013172</sys_id>
+        <sys_mod_count>88</sys_mod_count>
+        <sys_name>RSVP Submission Notifications</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Wedding Hub" source="x_1560132_weddin_0">5b99a0e6c37832104d0dd5fc050131fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_update_name>sys_hub_flow_0d371ef2c3b0f2104d0dd5fc05013172</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-20 04:11:36</sys_updated_on>
+        <type>flow</type>
+        <updation_source/>
+        <version>2</version>
+        <version_record display_value="Created 2025-11-19 20:11:37">149524c2c39532104d0dd5fc05013174</version_record>
+    </sys_hub_flow>
+    <sys_translated_text action="delete_multiple" query="documentkey=0d371ef2c3b0f2104d0dd5fc05013172"/>
+    <sys_variable_value action="delete_multiple" query="document_key=0d371ef2c3b0f2104d0dd5fc05013172"/>
+    <sys_flow_record_trigger action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <condition table="x_1560132_weddin_0_rsvp">^EQ<item endquery="true" field="" goto="false" newquery="false" operator="=" or="false" value=""/>
+        </condition>
+        <name/>
+        <on_delete>false</on_delete>
+        <on_insert>true</on_insert>
+        <on_update>false</on_update>
+        <published_version/>
+        <run_flow_in>background</run_flow_in>
+        <run_on_extended>false</run_on_extended>
+        <run_when_setting>both</run_when_setting>
+        <run_when_user_list/>
+        <run_when_user_setting>any</run_when_user_setting>
+        <sys_class_name>sys_flow_record_trigger</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-30 03:07:42</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>a78d0457c3f0b6104d0dd5fc05013122</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_overrides/>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-30 03:07:42</sys_updated_on>
+        <table>x_1560132_weddin_0_rsvp</table>
+        <trigger_definition/>
+    </sys_flow_record_trigger>
+    <sys_trigger_runner_mapping action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <data>{"run_flow_in":"background","run_when_user_list":[],"run_when_setting":"both","run_when_user_setting":"any","run_on_extended":"false"}</data>
+        <identifier>0d371ef2c3b0f2104d0dd5fc05013172</identifier>
+        <runner>FDTriggerRunner</runner>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-20 04:11:36</sys_created_on>
+        <sys_id>049524c2c39532104d0dd5fc0501312d</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-20 04:11:36</sys_updated_on>
+        <trigger display_value="">a78d0457c3f0b6104d0dd5fc05013122</trigger>
+    </sys_trigger_runner_mapping>
+    <sys_trigger_runner_mapping action="delete_multiple" query="identifier=0d371ef2c3b0f2104d0dd5fc05013172^sys_idNOT IN049524c2c39532104d0dd5fc0501312d"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=0d371ef2c3b0f2104d0dd5fc05013172"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=0d371ef2c3b0f2104d0dd5fc05013172^sys_idNOT IN4d371ef2c3b0f2104d0dd5fc05013173"/>
+    <sys_flow_cat_variable_model action="INSERT_OR_UPDATE">
+        <id>0d371ef2c3b0f2104d0dd5fc05013172</id>
+        <name>RSVP Submission Notifications</name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-28 23:52:09</sys_created_on>
+        <sys_id>4d371ef2c3b0f2104d0dd5fc05013173</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-28 23:52:09</sys_updated_on>
+    </sys_flow_cat_variable_model>
+    <sys_flow_cat_variable action="delete_multiple" query="flow_catalog_model=4d371ef2c3b0f2104d0dd5fc05013173"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=0d371ef2c3b0f2104d0dd5fc05013172^sys_idNOT IN2547da72c3b4f2104d0dd5fc0501316c,9947da72c3b4f2104d0dd5fc0501315b"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,test_input_hidden=true,uiType=table_name,uiTypeLabel=Table Name</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>table_name</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">table_name</internal_type>
+        <label>Table Name</label>
+        <mandatory>false</mandatory>
+        <max_length>200</max_length>
+        <model display_value="RSVP Submission Notifications">0d371ef2c3b0f2104d0dd5fc05013172</model>
+        <model_id>0d371ef2c3b0f2104d0dd5fc05013172</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_0d371ef2c3b0f2104d0dd5fc05013172</name>
+        <next_element/>
+        <order>101</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-28 23:52:27</sys_created_on>
+        <sys_id>2547da72c3b4f2104d0dd5fc0501316c</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-29 02:03:02</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=2547da72c3b4f2104d0dd5fc0501316c"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=document_id,uiTypeLabel=Document ID</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent>table_name</dependent>
+        <dependent_on_field>table_name</dependent_on_field>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>current</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">document_id</internal_type>
+        <label>Record</label>
+        <mandatory>true</mandatory>
+        <max_length>200</max_length>
+        <model display_value="RSVP Submission Notifications">0d371ef2c3b0f2104d0dd5fc05013172</model>
+        <model_id>0d371ef2c3b0f2104d0dd5fc05013172</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_0d371ef2c3b0f2104d0dd5fc05013172</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-28 23:52:26</sys_created_on>
+        <sys_id>9947da72c3b4f2104d0dd5fc0501315b</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-29 02:03:02</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>true</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=9947da72c3b4f2104d0dd5fc0501315b"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=0d371ef2c3b0f2104d0dd5fc05013172"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=0d371ef2c3b0f2104d0dd5fc05013172"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=0d371ef2c3b0f2104d0dd5fc05013172^sys_idNOT IN89112dfdc3c532104d0dd5fc05013177"/>
+    <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
+        <comment/>
+        <display_text/>
+        <flow display_value="RSVP Submission Notifications">0d371ef2c3b0f2104d0dd5fc05013172</flow>
+        <generation_source/>
+        <name>Created</name>
+        <published_version/>
+        <remote_sys_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-07 03:37:26</sys_created_on>
+        <sys_id>89112dfdc3c532104d0dd5fc05013177</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-07 03:49:08</sys_updated_on>
+        <trigger_definition display_value="Created">798916a0c31322002841b63b12d3ae7c</trigger_definition>
+        <trigger_inputs>H4sIAAAAAAAA/9VY227jNhD9FUFPLeACuviat22SRQNsN63t3T4EqUCJpE2UplyJkuNd5N871M2yLo4dK1vnJYBImnN4eObMMA/fdY5cwvUrfY5cTvSezoQkgUB8vl0TGJZq2BFopeZWSGAk/WCrX8kgIj2dBv5qTlZrjiQspoiHMOgHmAT6ldnTY8QjMtuGdxh2gt8n22R76tk0fD855mBomLblbAjGTDiGE4TxGlZgFsLe26/Zwuns6x8w6i0ZxwER+tXDY09fowC2lSrk98oUU3E96qGJRQzPhgiWYVjjvukObde0sI2IYcCGVQ4qOGUDFbtDkidJBCa4OH+NpYAgfC/4tlixBJJTRlboKWTfYPexodZRAtg9ks4Vn05GQzrsLX3mkfu1ZL5IR1Kc6aTPo5X4nOJXBBKKIi5zAmEkCmE/slaQFYgMEZ0t/c00D/iRieR02ST3PcSLLyRlwNxIklARThkH6p2Um9CPggT99Pb6fnrj/PVhfv3b7dSZ3s7m07vr+e2N/pycy/k3UjumCDMsTnqc5+LWPzLC1QWG29CBm+zpoRewtfzgSRbnanvu7RR87QvMElZqKvbyqXBfxfnpD8nYMFqF7JUi5mL++/bPunDTwdN0OxwihAlq0a1LS7otn7wBmmwgoXy6QwrORo6RcN8w/icRZ2b0Wg2vfEz4zW47HSYXC1A1E+tIKrY2SMjQkb6DMHZKPKqlgOklUadne35RwUEk4AdOcR91HSe0Ffx9YiHAfYAszLlJtoR5+inbchoJzYeLgz+aFwVAjdRyX6N3K7TIGKUzwoknSyKgX8Ly1+8sDJlYlFAXQRMOajGLcCAmLT9SGjs8M/hjl0lcJz2ukFlJ5pMz2TQpdQm1jJHKY9OwXWoaI2OAKLYNw7NKmVwH04pSViTxJhl9Wj6HiRj5EdKrUpyBN8rZcJSM4n0N5iQoiWS2cd0NNLMjaJaCVrE/+yT/K2SZDt9UeqQDR+u49iMcI/gFPtYGj3RAyv0NWO8r3M9F3j+LwI8ErtqR2lNjQtut0H7K+Pu5QyekfkAOA9hfcUkeuKM9Fy4S2w7cz6amOyF9YoDp2eB37mAycT1kUToajohlVtxvB6MR27twvRfUFjfJtc0BG4UTN+ntBO87A2DNB08GeL4DZsJs9L907n043WZJhANQA4crL6sZ3oIzTPK5brO9Fjre5fe5GU/HE29gjkbeCF4tkPG0T1xk9q0BmoyG9nhQyfgalEMwZQMzP+Qto16hCkiLG3xJpy7rcf6Wsg2JlKocnV6lBfSxyW9QGqRUKdW1aImp+IH22Re/3O3WaTMCBTB50HZVro9BoS5We1sYri+XtX4BQv8K43uhVZ/ZwsrFPakqIon3z3r2k4r0x4MJtZsthk6aLGYHph3mxbcXR2ZI3JprTX3GsYKPG/OmtTF4hYQrMil3DAdamq5IMTsnxXo7Uuyz26g8F1vfka8B+45KWNJXnFPHVEzi+LRs3je+BhMaBNEY1bL/JBKsuVtNLglQyqFfhoCain6ua5erSB1KoeAfCyTtwGvVDIa1rIG6vEJVkUK3L2CCR2gwsFv64Un1BdwE6AW8F1+2Ts6KuCnJDtau0/at7tlYvUqS3VfEkXWp01M3F6fzTt1Ynl469fmF59D7vQHFhZaUx/8AwSixSj4fAAA=</trigger_inputs>
+        <trigger_outputs/>
+        <trigger_type>record_create</trigger_type>
+        <updation_source/>
+    </sys_hub_trigger_instance_v2>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=0d371ef2c3b0f2104d0dd5fc05013172^sys_idNOT INc72a92f6c3b4f2104d0dd5fc05013196,dd575e72c3b4f2104d0dd5fc05013181"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Send Email">c1806bf4a70323008299b39f087901cb</action_type>
+        <action_type_parent/>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>c1806bf4a70323008299b39f087901cb</compiled_snapshot>
+        <display_text/>
+        <flow display_value="RSVP Submission Notifications">0d371ef2c3b0f2104d0dd5fc05013172</flow>
+        <generation_source/>
+        <order>2</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-29 00:05:07</sys_created_on>
+        <sys_id>c72a92f6c3b4f2104d0dd5fc05013196</sys_id>
+        <sys_mod_count>31</sys_mod_count>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-20 04:11:34</sys_updated_on>
+        <ui_id>b46aeb16-6cab-4659-b1c8-fb9df5517350</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1a3W7bNhR+FVa7tV35T47Tq65B1wLrWjRGe9EUAkVSNhdZ1EgqjhcY2P0eYcAebk+yQ4qy5dhxlB+kSeCrRId/3znnO+eQJr9deJx6h15/eOAHUdzDA7/b6fr+QWc4jLrD2D8YDP02xV7DS/GUQU88CbWAzzOc5OYbXVy8kQxrRsN2i+RSslS32BTzZLFA0I9ylSV4/qVmdzLhCQWhd/jte8PLsIRVNZPe4cWlJj3PWJjgiCUw67GWPB3D8LrKlANHYlMzMzN8qnJOIakB0G147FyzlDJYI8aJYg1vilOKtZBz71DLHASgGv2YJvNKj3PF/4T5DnzfN+0xAxWIWcCrfIbOTIWYTAQn7GOmuUgLicZR4sYQkeTT9LcCszEwi3Ge6NLAIMkVzMcyAzXVSyTx8UTMPpcLvuWp1co1JoLgZPmFNege5ZopY3eWsClMFE5xloFFwkyKM24HA5Zpa5zARytOxAwWVXyctjAxwFtgGdx6C/IjK/6CJTdafIBpYLABnvApt871jPW8hTVI+EduoBSqOSXCwg7QQRHJM/0aVjhjDu+i4UjsB0EUBVF/0F35fUhiOojiAA9Id+XqGRBQTrE8DS31KnRub1LWYrstM0cw+OVbA7NkZw2U5eD3KUlyytDXEu4uDRxtIyEShtMVbzu7eeskG8SdcMMdryAh0gKB25I5wmi5shHqCUMWAPyHNeIKKRPQaCQQd+ArIxpoLnI0zZWGbhpaNJZj+EcyAmBbXiVceg8SLM61Tnq01e9PIpruGjptuitlsmAtS0aEVCJmM2DuKY3XwFQO/PnNmy0Ir0jk/dsFxD6TP1wm7+10PaErZxepo0LHLfuLxeIeOXokSG6MiN4flUStgXZZDoqE97lEfVkLR1nqFgk5XfHWv1Mif62UIBwMoypJe8b1BNLwlvzb7axTHLI5tyTcTvX3q+b7pXyxrbo14wnUQhleYp9L7D8mE1tjhNbv1wQB3kmruLOe8QSdV6LgJPf9LsmQwdrUPJ1PCZNC6AiMdWob6Yl3UnRj7zgq+qsMp4gkWKmyixkfQmgY+BlPkhMPKT1P2LK9YMAhVPuEp+wVtBORAkkhALlVtexpdYNmi8hMZaGWrRcXMQ21xKmKhZwesn570O1hv4lxPGz2ev1OM4po0GQ4atMOJhj3g8WixL8bPCyFECaEZVqtlgjjPLXuVIAJgBpKnZcD/QdWw7mJKc1pOdURiD7B/O9pHTUtlKbDbP9icIe8bqgZpep0AnDnegkUtpiaZ80VWHt0ssKRyC53c6jKviPJx2MmUdNlQeTyteVgJxjrV+jz8ZdPZetK+ksOBkImd9RCrGBzqcueVy1azPDSTFFjSiylmNV3h036TQLRo286aG2l//795wqcFUGr1XpkiG5mW8iR5ewVR992ESgAGo4tK4ZuBn4YQwBSFtYJUpMPqoivnA2lopJjzJGJA8k8ZGpEYchyio9QFdCyKyrnQRknp0BUEKKrSAvWr0QIfNWPjCJNN4uy0+QQmltGbM/wqbD53RHgr79r+6bwxc38VxE0nCRz7amrbcXnVzugMzhjZhfDoIxSc8iURQ6B3RHg1qVMMpVBxoczqTp8bCVvgKNu2293mv5Bu93sYQKE7HVwE8Q9GsUBbJTYEyh5ddXYl7w6Jc9KjzXWeT3I+5r3VGte1dMPUPTqhOkjL3o3iI0nWPUcsSO55mD3NZrg9NT+lmosljANJ7wxyhU6TcXsxXq93PzpY61+3uvZ735q06NJ/fuE+4wT7vM7ZDy7HFhr5x/81B2++pG7/33S2ye9p5L0nuEu89llveXOD71cM/vy+4a7v9tdc70bffi1vN+qcRGxvIgtriE27iXcvdZET5PVhdbgjhexQb/fDfY3sdWb2GxGO1SKLHO63cttbHv3e6reyuGVy63VXdR52O4HfrvbCWeMUp6GfijVWbZ5MDHZ6fYPbczSdj+3fD9wPey1wVeo4ai7JnMEbt/pRnY0YesPYJB2MCpPDfb0rtKbq7AgqtPNLn5nfvd3PzQhawlN5dHvjOgKv9fz8XL72dj61HFsjh2WRovFi80QuNNc9/J28npbLAcuLbHNOlc8vgn2rygf07svujNHMn/NuQ/z7KsGpHLgpVdfux599faPvh7ro6/v/wPw7gyfhS4AAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=c72a92f6c3b4f2104d0dd5fc05013196"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Send Email">c1806bf4a70323008299b39f087901cb</action_type>
+        <action_type_parent/>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>c1806bf4a70323008299b39f087901cb</compiled_snapshot>
+        <display_text/>
+        <flow display_value="RSVP Submission Notifications">0d371ef2c3b0f2104d0dd5fc05013172</flow>
+        <generation_source/>
+        <order>1</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-28 23:52:42</sys_created_on>
+        <sys_id>dd575e72c3b4f2104d0dd5fc05013181</sys_id>
+        <sys_mod_count>36</sys_mod_count>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-20 04:11:34</sys_updated_on>
+        <ui_id>087b390e-e460-4eba-94e4-9e8a7676e1a8</ui_id>
+        <updation_source/>
+        <values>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</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=dd575e72c3b4f2104d0dd5fc05013181"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=0d371ef2c3b0f2104d0dd5fc05013172"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=0d371ef2c3b0f2104d0dd5fc05013172"/>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=0d371ef2c3b0f2104d0dd5fc05013172^sys_idNOT IN0d12e571c30932104d0dd5fc05013134,112576fec378f2104d0dd5fc0501314d,230ad531c3c532104d0dd5fc0501315f,2f0a9eb6c3b4f2104d0dd5fc05013185,34b1adfdc3c532104d0dd5fc05013167,38b1adfdc3c532104d0dd5fc05013166,630a9eb6c3b4f2104d0dd5fc05013186,6f0a9eb6c3b4f2104d0dd5fc05013184,70b1adfdc3c532104d0dd5fc05013166,7cb1adfdc3c532104d0dd5fc05013166,81ea5e32c3b0f2104d0dd5fc0501317a,a30a9eb6c3b4f2104d0dd5fc05013185,af0a1272c3b4f2104d0dd5fc0501312a,b8b1adfdc3c532104d0dd5fc05013165,c112e571c30932104d0dd5fc05013135,c9ea5e32c3b0f2104d0dd5fc05013179,e70a9eb6c3b4f2104d0dd5fc05013185,f8c3befac378f2104d0dd5fc05013148"/>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>0d371ef2c3b0f2104d0dd5fc05013172</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Created_1.current.guest_name}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-07 03:41:48</sys_created_on>
+        <sys_id>0d12e571c30932104d0dd5fc05013134</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-07 03:41:48</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>e51734a0-aaf9-4452-bbd6-eab1d2acaa56</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>0d371ef2c3b0f2104d0dd5fc05013172</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Created_1.current.guest_name}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-29 02:02:58</sys_created_on>
+        <sys_id>112576fec378f2104d0dd5fc0501314d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-29 02:02:58</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>e15f283b-01dc-49c3-9bf3-eb25802cf7bf</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>0d371ef2c3b0f2104d0dd5fc05013172</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Created_1.current.rsvp_status}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-07 03:06:44</sys_created_on>
+        <sys_id>230ad531c3c532104d0dd5fc0501315f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-07 03:06:44</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>6feca76e-ddee-4c68-8a5f-9df8c89ebc5f</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>0d371ef2c3b0f2104d0dd5fc05013172</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Created_1.current.guest.full_name}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-29 00:04:36</sys_created_on>
+        <sys_id>2f0a9eb6c3b4f2104d0dd5fc05013185</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-29 00:04:36</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>7d027875-f71a-40e0-979f-54a1284d4b32</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>0d371ef2c3b0f2104d0dd5fc05013172</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Created_1.current.rsvp_status}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-07 03:40:09</sys_created_on>
+        <sys_id>34b1adfdc3c532104d0dd5fc05013167</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-07 03:40:09</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>f658d9e3-2af5-4f74-b1be-7eda8e3ab4ea</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>0d371ef2c3b0f2104d0dd5fc05013172</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Created_1.current.guest_name}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-07 03:40:09</sys_created_on>
+        <sys_id>38b1adfdc3c532104d0dd5fc05013166</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-07 03:40:09</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>83e7a42d-46f7-4921-900b-50a50a877a6c</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>0d371ef2c3b0f2104d0dd5fc05013172</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Created_1.table_name}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-29 00:04:36</sys_created_on>
+        <sys_id>630a9eb6c3b4f2104d0dd5fc05013186</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-29 00:04:36</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>40dd055d-b9b6-422f-aad6-ea6b527c0947</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>0d371ef2c3b0f2104d0dd5fc05013172</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Created_1.current.event.event_name}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-29 00:04:36</sys_created_on>
+        <sys_id>6f0a9eb6c3b4f2104d0dd5fc05013184</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-29 00:04:36</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>c000f007-1b84-4973-84ec-aca2e2c5b67b</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>0d371ef2c3b0f2104d0dd5fc05013172</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Created_1.table_name}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-07 03:40:09</sys_created_on>
+        <sys_id>70b1adfdc3c532104d0dd5fc05013166</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-07 03:40:09</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>38fbc202-da57-471e-9f30-677b09c4dac7</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>0d371ef2c3b0f2104d0dd5fc05013172</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Created_1.current.event.event_name}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-07 03:40:09</sys_created_on>
+        <sys_id>7cb1adfdc3c532104d0dd5fc05013166</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-07 03:40:09</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>8829a415-89e4-4e5b-a174-b2e413fcb02f</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>0d371ef2c3b0f2104d0dd5fc05013172</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Created_1.current.rsvp_status}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-29 00:08:15</sys_created_on>
+        <sys_id>81ea5e32c3b0f2104d0dd5fc0501317a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-29 00:08:15</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>7977dde0-c018-4384-a5d0-aed99fda8576</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>0d371ef2c3b0f2104d0dd5fc05013172</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Created_1.current.event.planner_email}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-29 00:04:36</sys_created_on>
+        <sys_id>a30a9eb6c3b4f2104d0dd5fc05013185</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-29 00:04:36</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>993e6c6a-c6e2-470e-aad4-4d4ea02144c0</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>0d371ef2c3b0f2104d0dd5fc05013172</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Created_1.current.rsvp_status}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-29 00:04:36</sys_created_on>
+        <sys_id>af0a1272c3b4f2104d0dd5fc0501312a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-29 00:04:36</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>05e4cf69-adc2-4912-a270-2b0a7973bdbe</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>0d371ef2c3b0f2104d0dd5fc05013172</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Created_1.current.event.event_name}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-07 03:40:09</sys_created_on>
+        <sys_id>b8b1adfdc3c532104d0dd5fc05013165</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-07 03:40:09</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>aaa2ebe7-752d-4d0a-bf8e-ad4615fbfdd0</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>0d371ef2c3b0f2104d0dd5fc05013172</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Created_1.current.rsvp_status}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-07 03:41:48</sys_created_on>
+        <sys_id>c112e571c30932104d0dd5fc05013135</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-07 03:41:48</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>7ab31012-0811-4ac0-a42a-ab34dbf6efae</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>0d371ef2c3b0f2104d0dd5fc05013172</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Created_1.current.guest.full_name}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-29 00:08:15</sys_created_on>
+        <sys_id>c9ea5e32c3b0f2104d0dd5fc05013179</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-29 00:08:15</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>dd6ca9f7-c80b-4e05-8e0e-be4dfc12d4a8</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>0d371ef2c3b0f2104d0dd5fc05013172</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Created_1.current}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-29 00:04:36</sys_created_on>
+        <sys_id>e70a9eb6c3b4f2104d0dd5fc05013185</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-29 00:04:36</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>d0e6531c-8bc2-4be5-84cd-889acc5b1acc</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>0d371ef2c3b0f2104d0dd5fc05013172</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Created_1.current.guest_name}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-29 01:56:55</sys_created_on>
+        <sys_id>f8c3befac378f2104d0dd5fc05013148</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-29 01:56:55</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>89bf5156-e7ca-4d8e-abb4-b891682e6f50</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_flow_variable action="delete_multiple" query="model=0d371ef2c3b0f2104d0dd5fc05013172"/>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>table_name</element>
+        <help/>
+        <hint/>
+        <label>Table Name</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_0d371ef2c3b0f2104d0dd5fc05013172</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-28 23:52:27</sys_created_on>
+        <sys_id>6547da72c3b4f2104d0dd5fc0501317f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Wedding Hub" source="x_1560132_weddin_0">5b99a0e6c37832104d0dd5fc050131fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-28 23:52:27</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>current</element>
+        <help/>
+        <hint/>
+        <label>Record</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_0d371ef2c3b0f2104d0dd5fc05013172</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-28 23:52:27</sys_created_on>
+        <sys_id>a947da72c3b4f2104d0dd5fc05013168</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Wedding Hub" source="x_1560132_weddin_0">5b99a0e6c37832104d0dd5fc050131fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-28 23:52:27</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_0d371ef2c3b0f2104d0dd5fc05013172"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_0d371ef2c3b0f2104d0dd5fc05013172"/>
+    <sys_hub_flow_snapshot action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>true</active>
+        <annotation/>
+        <attributes>browserActivatedIn=chrome,integrationActivatedIn=standalone,labelCacheCleanUpExecuted=true,viewActivatedIn=naturalLanguage</attributes>
+        <authored_on_release_version>28100</authored_on_release_version>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <copied_from/>
+        <copied_from_name/>
+        <description>This flow triggers when a new RSVP record is created. It notifies the wedding planner (or admin) with the guest’s RSVP response, sends a confirmation email to the guest, and updates the Guest record’s RSVP Status for tracking.</description>
+        <flow_priority>MEDIUM</flow_priority>
+        <internal_name>rsvp_submission_notifications</internal_name>
+        <label_cache>[{"name":"Created or Updated_1.current","label":"Trigger - Record Created or Updated➛RSVP Record","reference":"x_1560132_weddin_0_rsvp","reference_display":"RSVP","type":"reference","base_type":"reference","usedInstances":{"087b390e-e460-4eba-94e4-9e8a7676e1a8":["record"]},"attributes":{}},{"name":"Created_1.current.rsvp_status","label":"Trigger - Record Created➛RSVP Record➛RSVP Status","reference":"","reference_display":"RSVP Status","type":"choice","base_type":"choice","parent_table_name":"x_1560132_weddin_0_rsvp","column_name":"rsvp_status","choices":[{"label":"-- None --","used":false,"image":"","reference":false,"rawLabel":"-- None --","selected":false,"missing":false,"value":""},{"used":false,"label":"Undecided","image":"","reference":false,"rawLabel":"Undecided","selected":false,"missing":false,"value":"undecided","parameters":{"name":"x_1560132_weddin_0_rsvp","dependent_values":[""]}},{"used":false,"label":"Accepted","image":"","reference":false,"rawLabel":"Accepted","selected":false,"missing":false,"value":"accepted","parameters":{"name":"x_1560132_weddin_0_rsvp","dependent_values":[""]}},{"used":false,"label":"Declined","image":"","reference":false,"rawLabel":"Declined","selected":false,"missing":false,"value":"declined","parameters":{"name":"x_1560132_weddin_0_rsvp","dependent_values":[""]}}],"usedInstances":{"087b390e-e460-4eba-94e4-9e8a7676e1a8":[null],"b46aeb16-6cab-4659-b1c8-fb9df5517350":[null]}},{"name":"Created_1.current","label":"Trigger - Record Created➛RSVP Record","reference":"x_1560132_weddin_0_rsvp","reference_display":"RSVP","type":"reference","base_type":"reference","usedInstances":{"b46aeb16-6cab-4659-b1c8-fb9df5517350":["record"],"087b390e-e460-4eba-94e4-9e8a7676e1a8":["record"]},"attributes":{}},{"name":"Created_1.current.event","label":"Trigger - Record Created➛RSVP Record➛Event","reference":"x_1560132_weddin_0_event","reference_display":"Event","type":"reference","base_type":"reference","parent_table_name":"x_1560132_weddin_0_rsvp","column_name":"event","choices":[{"order":0.0}],"usedInstances":{}},{"name":"Created_1.current.event.event_name","label":"Trigger - Record Created➛RSVP Record➛Event➛Event Name","reference":"","reference_display":"Event Name","type":"string","base_type":"string","parent_table_name":"x_1560132_weddin_0_event","column_name":"event_name","usedInstances":{"087b390e-e460-4eba-94e4-9e8a7676e1a8":[null]}},{"name":"Created_1.table_name","label":"Trigger - Record Created➛RSVP Table","reference":"x_1560132_weddin_0_rsvp","reference_display":"RSVP","type":"table_name","base_type":"table_name","usedInstances":{"087b390e-e460-4eba-94e4-9e8a7676e1a8":[null]},"attributes":{"test_input_hidden":"true"}},{"name":"Created_1.current.guest.full_name","label":"Trigger - Record Created➛RSVP Record➛Guest➛Full Name","reference":"","reference_display":"Full Name","type":"string","base_type":"string","parent_table_name":"x_1560132_weddin_0_guests","column_name":"full_name","choices":[{"order":0.0}],"usedInstances":{}},{"name":"Created_1.current.event.planner_email","label":"Trigger - Record Created➛RSVP Record➛Event➛Planner Email","reference":"","reference_display":"Planner Email","type":"string","base_type":"string","parent_table_name":"x_1560132_weddin_0_event","column_name":"planner_email","usedInstances":{"087b390e-e460-4eba-94e4-9e8a7676e1a8":[null,"ah_to"]}},{"name":"Created_1.current.guest.email","label":"Trigger - Record Created➛RSVP Record➛Guest➛Email","reference":"","reference_display":"Email","type":"string","base_type":"string","parent_table_name":"x_1560132_weddin_0_guests","column_name":"email","choices":[{"order":0.0}],"usedInstances":{"dc33536d-e99e-4380-83ca-c8e42cab5722":["conditions"]}},{"name":"Created_1.current.guest_name","label":"Trigger - Record Created➛RSVP Record➛Guest Name","reference":"","reference_display":"Guest Name","type":"string","base_type":"string","parent_table_name":"x_1560132_weddin_0_rsvp","column_name":"guest_name","usedInstances":{"087b390e-e460-4eba-94e4-9e8a7676e1a8":[null,"ah_subject"],"b46aeb16-6cab-4659-b1c8-fb9df5517350":[null,"ah_subject"]}},{"name":"Created_1.current.email","label":"Trigger - Record Created➛RSVP Record➛Email","reference":"","reference_display":"Email","type":"string","base_type":"string","parent_table_name":"x_1560132_weddin_0_rsvp","column_name":"email","usedInstances":{"b46aeb16-6cab-4659-b1c8-fb9df5517350":["ah_to"]}}]</label_cache>
+        <master>true</master>
+        <name>RSVP Submission Notifications</name>
+        <natlang/>
+        <outputs/>
+        <parent_flow display_value="RSVP Submission Notifications">0d371ef2c3b0f2104d0dd5fc05013172</parent_flow>
+        <remote_trigger_id/>
+        <run_as>system</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <status>published</status>
+        <sys_class_name>sys_hub_flow_snapshot</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-29 02:03:02</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>ae253efec378f2104d0dd5fc05013131</sys_id>
+        <sys_mod_count>12</sys_mod_count>
+        <sys_name/>
+        <sys_overrides/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-20 04:11:35</sys_updated_on>
+        <type>flow</type>
+        <version>2</version>
+    </sys_hub_flow_snapshot>
+    <sys_translated_text action="delete_multiple" query="documentkey=ae253efec378f2104d0dd5fc05013131"/>
+    <sys_variable_value action="delete_multiple" query="document_key=ae253efec378f2104d0dd5fc05013131"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=ae253efec378f2104d0dd5fc05013131"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=ae253efec378f2104d0dd5fc05013131^sys_idNOT INe6253efec378f2104d0dd5fc05013133"/>
+    <sys_flow_cat_variable_model action="INSERT_OR_UPDATE">
+        <id>ae253efec378f2104d0dd5fc05013131</id>
+        <name>RSVP Submission Notifications</name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-29 02:03:02</sys_created_on>
+        <sys_id>e6253efec378f2104d0dd5fc05013133</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-29 02:03:02</sys_updated_on>
+    </sys_flow_cat_variable_model>
+    <sys_flow_cat_variable action="delete_multiple" query="flow_catalog_model=e6253efec378f2104d0dd5fc05013133"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=ae253efec378f2104d0dd5fc05013131^sys_idNOT INae253efec378f2104d0dd5fc05013141,ea253efec378f2104d0dd5fc05013152"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=document_id</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent>table_name</dependent>
+        <dependent_on_field>table_name</dependent_on_field>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>current</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">document_id</internal_type>
+        <label>Record</label>
+        <mandatory>true</mandatory>
+        <max_length>200</max_length>
+        <model display_value="RSVP Submission Notifications">ae253efec378f2104d0dd5fc05013131</model>
+        <model_id>ae253efec378f2104d0dd5fc05013131</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_input_ae253efec378f2104d0dd5fc05013131</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-29 02:03:03</sys_created_on>
+        <sys_id>ae253efec378f2104d0dd5fc05013141</sys_id>
+        <sys_mod_count>23</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-20 04:11:35</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>true</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=ae253efec378f2104d0dd5fc05013141"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,test_input_hidden=true,uiType=table_name</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>table_name</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">table_name</internal_type>
+        <label>Table Name</label>
+        <mandatory>false</mandatory>
+        <max_length>200</max_length>
+        <model display_value="RSVP Submission Notifications">ae253efec378f2104d0dd5fc05013131</model>
+        <model_id>ae253efec378f2104d0dd5fc05013131</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_input_ae253efec378f2104d0dd5fc05013131</name>
+        <next_element/>
+        <order>101</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-29 02:03:03</sys_created_on>
+        <sys_id>ea253efec378f2104d0dd5fc05013152</sys_id>
+        <sys_mod_count>23</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-20 04:11:35</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=ea253efec378f2104d0dd5fc05013152"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=ae253efec378f2104d0dd5fc05013131"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=ae253efec378f2104d0dd5fc05013131"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=ae253efec378f2104d0dd5fc05013131^sys_idNOT INe2253efec378f2104d0dd5fc0501316d"/>
+    <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
+        <comment/>
+        <display_text/>
+        <flow display_value="RSVP Submission Notifications">ae253efec378f2104d0dd5fc05013131</flow>
+        <generation_source/>
+        <name>Created</name>
+        <published_version/>
+        <remote_sys_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-29 02:03:03</sys_created_on>
+        <sys_id>e2253efec378f2104d0dd5fc0501316d</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-07 03:49:10</sys_updated_on>
+        <trigger_definition display_value="Created">798916a0c31322002841b63b12d3ae7c</trigger_definition>
+        <trigger_inputs>H4sIAAAAAAAA/9VY227jNhD9FUFPLeACuviat22SRQNsN63t3T4EqUCJpE2UplyJkuNd5N871M2yLo4dK1vnJYBImnN4eObMMA/fdY5cwvUrfY5cTvSezoQkgUB8vl0TGJZq2BFopeZWSGAk/WCrX8kgIj2dBv5qTlZrjiQspoiHMOgHmAT6ldnTY8QjMtuGdxh2gt8n22R76tk0fD855mBomLblbAjGTDiGE4TxGlZgFsLe26/Zwuns6x8w6i0ZxwER+tXDY09fowC2lSrk98oUU3E96qGJRQzPhgiWYVjjvukObde0sI2IYcCGVQ4qOGUDFbtDkidJBCa4OH+NpYAgfC/4tlixBJJTRlboKWTfYPexodZRAtg9ks4Vn05GQzrsLX3mkfu1ZL5IR1Kc6aTPo5X4nOJXBBKKIi5zAmEkCmE/slaQFYgMEZ0t/c00D/iRieR02ST3PcSLLyRlwNxIklARThkH6p2Um9CPggT99Pb6fnrj/PVhfv3b7dSZ3s7m07vr+e2N/pycy/k3UjumCDMsTnqc5+LWPzLC1QWG29CBm+zpoRewtfzgSRbnanvu7RR87QvMElZqKvbyqXBfxfnpD8nYMFqF7JUi5mL++/bPunDTwdN0OxwihAlq0a1LS7otn7wBmmwgoXy6QwrORo6RcN8w/icRZ2b0Wg2vfEz4zW47HSYXC1A1E+tIKrY2SMjQkb6DMHZKPKqlgOklUadne35RwUEk4AdOcR91HSe0Ffx9YiHAfYAszLlJtoR5+inbchoJzYeLgz+aFwVAjdRyX6N3K7TIGKUzwoknSyKgX8Ly1+8sDJlYlFAXQRMOajGLcCAmLT9SGjs8M/hjl0lcJz2ukFlJ5pMz2TQpdQm1jJHKY9OwXWoaI2OAKLYNw7NKmVwH04pSViTxJhl9Wj6HiRj5EdKrUpyBN8rZcJSM4n0N5iQoiWS2cd0NNLMjaJaCVrE/+yT/K2SZDt9UeqQDR+u49iMcI/gFPtYGj3RAyv0NWO8r3M9F3j+LwI8ErtqR2lNjQtut0H7K+Pu5QyekfkAOA9hfcUkeuKM9Fy4S2w7cz6amOyF9YoDp2eB37mAycT1kUToajohlVtxvB6MR27twvRfUFjfJtc0BG4UTN+ntBO87A2DNB08GeL4DZsJs9L907n043WZJhANQA4crL6sZ3oIzTPK5brO9Fjre5fe5GU/HE29gjkbeCF4tkPG0T1xk9q0BmoyG9nhQyfgalEMwZQMzP+Qto16hCkiLG3xJpy7rcf6Wsg2JlKocnV6lBfSxyW9QGqRUKdW1aImp+IH22Re/3O3WaTMCBTB50HZVro9BoS5We1sYri+XtX4BQv8K43uhVZ/ZwsrFPakqIon3z3r2k4r0x4MJtZsthk6aLGYHph3mxbcXR2ZI3JprTX3GsYKPG/OmtTF4hYQrMil3DAdamq5IMTsnxXo7Uuyz26g8F1vfka8B+45KWNJXnFPHVEzi+LRs3je+BhMaBNEY1bL/JBKsuVtNLglQyqFfhoCain6ua5erSB1KoeAfCyTtwGvVDIa1rIG6vEJVkUK3L2CCR2gwsFv64Un1BdwE6AW8F1+2Ts6KuCnJDtau0/at7tlYvUqS3VfEkXWp01M3F6fzTt1Ynl469fmF59D7vQHFhZaUx/8AwSixSj4fAAA=</trigger_inputs>
+        <trigger_outputs/>
+        <trigger_type>record_create</trigger_type>
+        <updation_source/>
+    </sys_hub_trigger_instance_v2>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=ae253efec378f2104d0dd5fc05013131^sys_idNOT IN6a253efec378f2104d0dd5fc0501316a,6e253efec378f2104d0dd5fc05013167"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Send Email">c1806bf4a70323008299b39f087901cb</action_type>
+        <action_type_parent display_value="Send Email">98c181d20b100300d97d8bf637673ab5</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>c1806bf4a70323008299b39f087901cb</compiled_snapshot>
+        <display_text/>
+        <flow display_value="RSVP Submission Notifications">ae253efec378f2104d0dd5fc05013131</flow>
+        <generation_source/>
+        <order>2</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-29 02:03:03</sys_created_on>
+        <sys_id>6a253efec378f2104d0dd5fc0501316a</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-07 03:43:06</sys_updated_on>
+        <ui_id>b46aeb16-6cab-4659-b1c8-fb9df5517350</ui_id>
+        <updation_source/>
+        <values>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</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=6a253efec378f2104d0dd5fc0501316a"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Send Email">c1806bf4a70323008299b39f087901cb</action_type>
+        <action_type_parent display_value="Send Email">98c181d20b100300d97d8bf637673ab5</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>c1806bf4a70323008299b39f087901cb</compiled_snapshot>
+        <display_text/>
+        <flow display_value="RSVP Submission Notifications">ae253efec378f2104d0dd5fc05013131</flow>
+        <generation_source/>
+        <order>1</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-29 02:03:03</sys_created_on>
+        <sys_id>6e253efec378f2104d0dd5fc05013167</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-07 03:43:06</sys_updated_on>
+        <ui_id>087b390e-e460-4eba-94e4-9e8a7676e1a8</ui_id>
+        <updation_source/>
+        <values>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</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=6e253efec378f2104d0dd5fc05013167"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=ae253efec378f2104d0dd5fc05013131"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=ae253efec378f2104d0dd5fc05013131"/>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=ae253efec378f2104d0dd5fc05013131^sys_idNOT IN006265b1c30932104d0dd5fc050131f0,22253efec378f2104d0dd5fc0501316f,26253efec378f2104d0dd5fc0501316e,446265b1c30932104d0dd5fc050131f1,486265b1c30932104d0dd5fc050131ef,486265b1c30932104d0dd5fc050131f0,62253efec378f2104d0dd5fc0501316e,6a253efec378f2104d0dd5fc0501316f,6e253efec378f2104d0dd5fc0501316e,806265b1c30932104d0dd5fc050131ef,886265b1c30932104d0dd5fc050131f1,8c6265b1c30932104d0dd5fc050131f0,a6253efec378f2104d0dd5fc0501316f,aa253efec378f2104d0dd5fc0501316e,ae253efec378f2104d0dd5fc0501316d,c8fad5b1c3c532104d0dd5fc05013159,e2253efec378f2104d0dd5fc0501316f,e6253efec378f2104d0dd5fc0501316e"/>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>ae253efec378f2104d0dd5fc05013131</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Created_1.current.event.event_name}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-07 03:43:06</sys_created_on>
+        <sys_id>006265b1c30932104d0dd5fc050131f0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-07 03:43:06</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>aaa2ebe7-752d-4d0a-bf8e-ad4615fbfdd0</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>ae253efec378f2104d0dd5fc05013131</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Created_1.current.event.planner_email}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-29 02:03:03</sys_created_on>
+        <sys_id>22253efec378f2104d0dd5fc0501316f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-29 02:03:03</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>993e6c6a-c6e2-470e-aad4-4d4ea02144c0</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>ae253efec378f2104d0dd5fc05013131</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Created_1.current.guest_name}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-29 02:03:03</sys_created_on>
+        <sys_id>26253efec378f2104d0dd5fc0501316e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-29 02:03:03</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>89bf5156-e7ca-4d8e-abb4-b891682e6f50</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>ae253efec378f2104d0dd5fc05013131</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Created_1.current.event.event_name}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-07 03:43:06</sys_created_on>
+        <sys_id>446265b1c30932104d0dd5fc050131f1</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-07 03:43:06</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>8829a415-89e4-4e5b-a174-b2e413fcb02f</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>ae253efec378f2104d0dd5fc05013131</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Created_1.current.rsvp_status}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-07 03:43:06</sys_created_on>
+        <sys_id>486265b1c30932104d0dd5fc050131ef</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-07 03:43:06</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>7ab31012-0811-4ac0-a42a-ab34dbf6efae</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>ae253efec378f2104d0dd5fc05013131</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Created_1.table_name}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-07 03:43:06</sys_created_on>
+        <sys_id>486265b1c30932104d0dd5fc050131f0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-07 03:43:06</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>38fbc202-da57-471e-9f30-677b09c4dac7</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>ae253efec378f2104d0dd5fc05013131</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Created_1.current.guest_name}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-29 02:03:03</sys_created_on>
+        <sys_id>62253efec378f2104d0dd5fc0501316e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-29 02:03:03</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>e15f283b-01dc-49c3-9bf3-eb25802cf7bf</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>ae253efec378f2104d0dd5fc05013131</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Created_1.table_name}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-29 02:03:03</sys_created_on>
+        <sys_id>6a253efec378f2104d0dd5fc0501316f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-29 02:03:03</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>40dd055d-b9b6-422f-aad6-ea6b527c0947</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>ae253efec378f2104d0dd5fc05013131</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Created_1.current.rsvp_status}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-29 02:03:03</sys_created_on>
+        <sys_id>6e253efec378f2104d0dd5fc0501316e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-29 02:03:03</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>7977dde0-c018-4384-a5d0-aed99fda8576</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>ae253efec378f2104d0dd5fc05013131</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Created_1.current.guest_name}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-07 03:43:06</sys_created_on>
+        <sys_id>806265b1c30932104d0dd5fc050131ef</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-07 03:43:06</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>e51734a0-aaf9-4452-bbd6-eab1d2acaa56</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>ae253efec378f2104d0dd5fc05013131</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Created_1.current.rsvp_status}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-07 03:43:06</sys_created_on>
+        <sys_id>886265b1c30932104d0dd5fc050131f1</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-07 03:43:06</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>f658d9e3-2af5-4f74-b1be-7eda8e3ab4ea</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>ae253efec378f2104d0dd5fc05013131</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Created_1.current.guest_name}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-07 03:43:06</sys_created_on>
+        <sys_id>8c6265b1c30932104d0dd5fc050131f0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-07 03:43:06</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>83e7a42d-46f7-4921-900b-50a50a877a6c</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>ae253efec378f2104d0dd5fc05013131</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Created_1.current.guest.full_name}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-29 02:03:03</sys_created_on>
+        <sys_id>a6253efec378f2104d0dd5fc0501316f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-29 02:03:03</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>7d027875-f71a-40e0-979f-54a1284d4b32</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>ae253efec378f2104d0dd5fc05013131</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Created_1.current.event.event_name}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-29 02:03:03</sys_created_on>
+        <sys_id>aa253efec378f2104d0dd5fc0501316e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-29 02:03:03</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>c000f007-1b84-4973-84ec-aca2e2c5b67b</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>ae253efec378f2104d0dd5fc05013131</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Created_1.current.rsvp_status}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-29 02:03:03</sys_created_on>
+        <sys_id>ae253efec378f2104d0dd5fc0501316d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-29 02:03:03</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>05e4cf69-adc2-4912-a270-2b0a7973bdbe</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>ae253efec378f2104d0dd5fc05013131</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Created_1.current.rsvp_status}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-07 03:10:36</sys_created_on>
+        <sys_id>c8fad5b1c3c532104d0dd5fc05013159</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-07 03:10:36</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>6feca76e-ddee-4c68-8a5f-9df8c89ebc5f</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>ae253efec378f2104d0dd5fc05013131</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Created_1.current}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-29 02:03:03</sys_created_on>
+        <sys_id>e2253efec378f2104d0dd5fc0501316f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-29 02:03:03</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>d0e6531c-8bc2-4be5-84cd-889acc5b1acc</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>ae253efec378f2104d0dd5fc05013131</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Created_1.current.guest.full_name}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-29 02:03:03</sys_created_on>
+        <sys_id>e6253efec378f2104d0dd5fc0501316e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-29 02:03:03</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>dd6ca9f7-c80b-4e05-8e0e-be4dfc12d4a8</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_flow_variable action="delete_multiple" query="model=ae253efec378f2104d0dd5fc05013131"/>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>table_name</element>
+        <help/>
+        <hint/>
+        <label>Table Name</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_ae253efec378f2104d0dd5fc05013131</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-29 02:03:03</sys_created_on>
+        <sys_id>6a253efec378f2104d0dd5fc05013159</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Wedding Hub" source="x_1560132_weddin_0">5b99a0e6c37832104d0dd5fc050131fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-29 02:03:03</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>current</element>
+        <help/>
+        <hint/>
+        <label>Record</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_ae253efec378f2104d0dd5fc05013131</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-29 02:03:03</sys_created_on>
+        <sys_id>ee253efec378f2104d0dd5fc0501314e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Wedding Hub" source="x_1560132_weddin_0">5b99a0e6c37832104d0dd5fc050131fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-29 02:03:03</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_ae253efec378f2104d0dd5fc05013131"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_ae253efec378f2104d0dd5fc05013131"/>
+    <sys_hub_flow action="UPDATE">
+        <sys_id>0d371ef2c3b0f2104d0dd5fc05013172</sys_id>
+        <latest_snapshot>ae253efec378f2104d0dd5fc05013131</latest_snapshot>
+        <compiler_build>glide-zurich-07-01-2025__patch2-09-24-2025_10-12-2025_0904.zip</compiler_build>
+        <version_record/>
+    </sys_hub_flow>
+    <sys_flow_trigger_plan action="delete_multiple" query="plan_id=0d371ef2c3b0f2104d0dd5fc05013172^sys_idNOT INba253efec378f2104d0dd5fc05013185"/>
+    <sys_flow_trigger_plan action="INSERT_OR_UPDATE">
+        <binding_strategy>com.snc.process_flow.engine.binding.OncePerRecord</binding_strategy>
+        <plan>{"type":"PlanProxy","persistor":{"@class":".ChunkingPlanPersistor","table":"sys_flow_trigger_plan","id":"ba253efec378f2104d0dd5fc05013185","name":"plan","plan_signature":null}}</plan>
+        <plan_id>0d371ef2c3b0f2104d0dd5fc05013172</plan_id>
+        <snapshot>ae253efec378f2104d0dd5fc05013131</snapshot>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-29 02:03:03</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>ba253efec378f2104d0dd5fc05013185</sys_id>
+        <sys_mod_count>12</sys_mod_count>
+        <sys_overrides/>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-20 04:11:36</sys_updated_on>
+        <trigger display_value="">a78d0457c3f0b6104d0dd5fc05013122</trigger>
+    </sys_flow_trigger_plan>
+    <sys_flow_subflow_plan action="delete_multiple" query="plan_id=0d371ef2c3b0f2104d0dd5fc05013172"/>
+</record_update>

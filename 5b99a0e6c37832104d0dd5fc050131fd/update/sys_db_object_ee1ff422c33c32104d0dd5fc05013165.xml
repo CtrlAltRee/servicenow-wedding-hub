@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_db_object">
+    <sys_db_object action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <actions_access>false</actions_access>
+        <alter_access>false</alter_access>
+        <caller_access/>
+        <client_scripts_access>false</client_scripts_access>
+        <configuration_access>false</configuration_access>
+        <create_access>false</create_access>
+        <create_access_controls>true</create_access_controls>
+        <delete_access>false</delete_access>
+        <filter_extension/>
+        <is_df_table>false</is_df_table>
+        <is_extendable>false</is_extendable>
+        <label>Task</label>
+        <live_feed_enabled>false</live_feed_enabled>
+        <name>x_1560132_weddin_0_tasks</name>
+        <number_ref display_value="TAS">f57a683ac338b2104d0dd5fc050131e4</number_ref>
+        <provider_class/>
+        <read_access>false</read_access>
+        <scriptable_table>false</scriptable_table>
+        <super_class/>
+        <sys_class_name>sys_db_object</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-27 22:48:58</sys_created_on>
+        <sys_id>ee1ff422c33c32104d0dd5fc05013165</sys_id>
+        <sys_mod_count>7</sys_mod_count>
+        <sys_name>Task</sys_name>
+        <sys_package display_value="Wedding Hub" source="x_1560132_weddin_0">5b99a0e6c37832104d0dd5fc050131fd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Wedding Hub">5b99a0e6c37832104d0dd5fc050131fd</sys_scope>
+        <sys_update_name>sys_db_object_ee1ff422c33c32104d0dd5fc05013165</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-30 17:30:58</sys_updated_on>
+        <update_access>false</update_access>
+        <user_role display_value="x_1560132_weddin_0.tasks_user" name="x_1560132_weddin_0.tasks_user">b52f3822c33c32104d0dd5fc05013193</user_role>
+        <ws_access>false</ws_access>
+    </sys_db_object>
+</record_update>

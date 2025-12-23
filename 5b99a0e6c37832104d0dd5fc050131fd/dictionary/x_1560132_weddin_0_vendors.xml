@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="860ff022c33c32104d0dd5fc05013182" label="Vendors" max_length="40" name="x_1560132_weddin_0_vendors" type="collection">
+        <element choice="1" label="Vendor Type" max_length="40" name="vendor_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="DJ/Musician" sequence="400" value="dj/musician"/>
+                <element inactive_on_update="false" label="Florist" sequence="500" value="florist"/>
+                <element inactive_on_update="false" label="Venue" sequence="100" value="venue"/>
+                <element inactive_on_update="false" label="Caterer" sequence="300" value="caterer"/>
+                <element inactive_on_update="false" label="Photographer" sequence="200" value="photographer"/>
+            </choice>
+        </element>
+        <element choice="1" label="Status" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Not Contacted" sequence="100" value="not contacted"/>
+                <element inactive_on_update="false" label="Contacted" sequence="200" value="contacted"/>
+                <element inactive_on_update="false" label="Completed" sequence="500" value="completed"/>
+                <element inactive_on_update="false" label="Confirmed" sequence="300" value="confirmed"/>
+                <element inactive_on_update="false" label="Deposit Paid" sequence="400" value="deposit paid"/>
+            </choice>
+        </element>
+        <element label="Vendor Email" max_length="50" name="vendor_email" type="string"/>
+        <element label="Notes" max_length="255" name="notes" type="string"/>
+        <element label="Event" mandatory="true" max_length="32" name="event" reference="x_1560132_weddin_0_event" type="reference"/>
+        <element label="Vendor Phone" max_length="20" name="vendor_phone" type="string"/>
+        <element label="Payment Amount" max_length="20" name="payment_amount" type="currency"/>
+        <element display="true" label="Vendor Name" mandatory="true" max_length="50" name="vendor_name" type="string"/>
+        <index name="index">
+            <element name="event"/>
+        </index>
+    </element>
+</database>

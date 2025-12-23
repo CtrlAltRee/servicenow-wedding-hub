@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="2fccb8eac3f832104d0dd5fc050131f7" label="Event" max_length="40" name="x_1560132_weddin_0_event" type="collection">
+        <element choice="1" label="Status" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Cancelled" sequence="400" value="cancelled"/>
+                <element inactive_on_update="false" label="Confirmed" sequence="200" value="confirmed"/>
+                <element inactive_on_update="false" label="Planning" sequence="100" value="planning"/>
+                <element inactive_on_update="false" label="Completed" sequence="300" value="completed"/>
+            </choice>
+        </element>
+        <element label="Planner Email" mandatory="true" max_length="50" name="planner_email" type="string"/>
+        <element label="Total Budget" max_length="20" name="budget" type="currency"/>
+        <element label="Client Name" max_length="100" name="client_name" type="string"/>
+        <element display="true" label="Event Name" mandatory="true" max_length="100" name="event_name" type="string"/>
+        <element label="Event Date" mandatory="true" max_length="40" name="event_date" type="glide_date"/>
+    </element>
+</database>
